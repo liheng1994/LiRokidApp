@@ -16,7 +16,7 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.rokid.cxr.client.extend.callbacks.BluetoothStatusCallback
 import com.rokid.cxr.client.utils.ValueUtil
-import com.liheng.lirokidapp.activities.customView.CustomViewActivity
+import com.liheng.lirokidapp.activities.featureHub.FeatureHubActivity
 import com.liheng.lirokidapp.data.repository.RokidBluetoothRepository
 import com.liheng.lirokidapp.dataBeans.CONSTANT
 import kotlinx.coroutines.Job
@@ -326,8 +326,8 @@ class BluetoothIniViewModel(
     }
 
     fun toUseGlasses(context: Context) {
-        setStep("ui.navigateToCustomView")
-        context.startActivity(Intent(context, CustomViewActivity::class.java))
+        setStep("ui.navigateToFeatureHub")
+        context.startActivity(Intent(context, FeatureHubActivity::class.java))
     }
 
     fun checkConnection() {

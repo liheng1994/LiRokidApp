@@ -16,14 +16,10 @@ import com.liheng.lirokidapp.data.repository.CustomViewRepository
 import com.liheng.lirokidapp.dataBeans.selfView.ImageViewProps
 import com.liheng.lirokidapp.dataBeans.selfView.RelativeLayoutProps
 import com.liheng.lirokidapp.dataBeans.selfView.SelfViewJson
-import com.liheng.lirokidapp.dataBeans.selfView.TextViewProps
 import com.liheng.lirokidapp.dataBeans.selfView.UpdateViewJson
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import java.io.ByteArrayOutputStream
-import java.text.SimpleDateFormat
-import java.util.Date
-import java.util.Locale
 
 class CustomViewViewModel(
     private val repository: CustomViewRepository = CustomViewRepository()
@@ -96,15 +92,10 @@ class CustomViewViewModel(
     }
 
     fun refreshOverlay() {
-        if (!_isCustomViewRunning.value) return
-        val update = UpdateViewJson().apply {
-            updateList.add(UpdateViewJson.UpdateJson(id = "clockText").apply {
-                props["text"] = nowClockText()
-            })
+        // Logo-only overlay currently has no dynamic fields to update.
+        if (_isCustomViewRunning.value) {
+            Log.d(tag, "customView.refresh skipped (logo-only)")
         }
-        val json = update.toJson()
-        Log.d(tag, "customView.update json=$json")
-        repository.updateCustomView(json)
     }
 
     fun initializeOverlay(context: Context) {
@@ -148,39 +139,8 @@ class CustomViewViewModel(
             )
         }
 
-        val clockContainer = SelfViewJson().apply {
-            type = "RelativeLayout"
-            props = RelativeLayoutProps().apply {
-                id = "clockWrap"
-                layout_width = "wrap_content"
-                layout_height = "wrap_content"
-                layout_aliginParentStart = "true"
-                layout_aliginParentBottom = "true"
-                marginStart = "8dp"
-                marginBottom = "8dp"
-            }.toJson()
-            children = listOf(
-                SelfViewJson().apply {
-                    type = "TextView"
-                    props = TextViewProps().apply {
-                        id = "clockText"
-                        layout_width = "wrap_content"
-                        layout_height = "wrap_content"
-                        text = nowClockText()
-                        textColor = "#CCFFFFFF"
-                        textSize = "18sp"
-                        textStyle = "bold"
-                    }.toJson()
-                }
-            )
-        }
-
-        root.children = listOf(centerLogoContainer, clockContainer)
+        root.children = listOf(centerLogoContainer)
         return root
-    }
-
-    private fun nowClockText(): String {
-        return SimpleDateFormat("HH:mm", Locale.getDefault()).format(Date())
     }
 
     fun uploadIcon(context: Context) {

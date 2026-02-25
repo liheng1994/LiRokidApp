@@ -28,4 +28,6 @@
     <string name="title_activity_video">VideoActivity</string>
     <string name="title_activity_custom_viewctivity">CustomViewctivity</string>
     <string name="title_activity_custom_protocol">CustomProtocolActivity</string>
+    <string name="title_activity_feature_hub">Features</string>
+    <string name="title_activity_rtmp_stream">RTMP</string>
 </resources>
