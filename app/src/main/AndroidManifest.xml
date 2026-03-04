@@ -26,6 +26,18 @@
         android:theme="@style/Theme.CXRMSamples">
 
         <activity
+            android:name=".activities.rtmp.RtmpStreamActivity"
+            android:exported="false"
+            android:label="@string/title_activity_rtmp_stream"
+            android:theme="@style/Theme.CXRMSamples" />
+
+        <activity
+            android:name=".activities.featureHub.FeatureHubActivity"
+            android:exported="false"
+            android:label="@string/title_activity_feature_hub"
+            android:theme="@style/Theme.CXRMSamples" />
+
+        <activity
             android:name=".activities.customView.CustomViewActivity"
             android:exported="false"
             android:label="@string/title_activity_custom_viewctivity"

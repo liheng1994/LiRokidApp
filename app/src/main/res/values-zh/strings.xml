@@ -22,4 +22,6 @@
     <string name="bt_connecting">正在连接…</string>
     <string name="bt_disconnect">断开</string>
     <string name="to_use_glasses">使用眼镜</string>
+    <string name="title_activity_feature_hub">功能</string>
+    <string name="title_activity_rtmp_stream">RTMP</string>
 </resources>
